@@ -1,8 +1,9 @@
+using Unity.Netcode;
 using UnityEngine;
 
 [SelectionBase]
 
-public class Player_Controller : MonoBehaviour
+public class Player_Controller : NetworkBehaviour
 {
     private enum Directions { UP, DOWN, LEFT, RIGHT }
     [Header("Movement Attributes")]
@@ -18,6 +19,7 @@ public class Player_Controller : MonoBehaviour
 
     private void Update()
     {
+        if (!IsOwner) return;
         GatherInput();
         CalculateFacingDirection();
         updateAnimation();
@@ -25,6 +27,7 @@ public class Player_Controller : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!IsOwner) return;
         MovementUpdate();
     }
 
